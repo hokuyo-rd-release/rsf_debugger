@@ -32,8 +32,14 @@ install(TARGETS
   DESTINATION lib/${PROJECT_NAME}
 )
 
+# Python スクリプトのインストール
+install(PROGRAMS
+  scripts/audio_warning_player.py
+  DESTINATION lib/${PROJECT_NAME}
+)
+
 install(
-  DIRECTORY config
+  DIRECTORY config sounds
   DESTINATION share/${PROJECT_NAME}/
 )
 

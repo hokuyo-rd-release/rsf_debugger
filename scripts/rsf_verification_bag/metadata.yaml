@@ -1,0 +1,68 @@
+rosbag2_bagfile_information:
+  version: 5
+  storage_identifier: mcap
+  duration:
+    nanoseconds: 29900000000
+  starting_time:
+    nanoseconds_since_epoch: 1000000000
+  message_count: 2362
+  topics_with_message_count:
+    - topic_metadata:
+        name: /rsf/rsf_odom_state
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /rsf/rsf_odom_type
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /rsf/diagnostics
+        type: diagnostic_msgs/msg/DiagnosticArray
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /rsf/rsf_odom
+        type: nav_msgs/msg/Odometry
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 262
+    - topic_metadata:
+        name: /gga
+        type: nmea_msgs/msg/Gpgga
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /rsf/rsf_fix_type
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /rsf/rsf_fix_state
+        type: std_msgs/msg/String
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+    - topic_metadata:
+        name: /fix
+        type: sensor_msgs/msg/NavSatFix
+        serialization_format: cdr
+        offered_qos_profiles: ""
+      message_count: 300
+  compression_format: ""
+  compression_mode: ""
+  relative_file_paths:
+    - rsf_verification_bag_0.mcap
+  files:
+    - path: rsf_verification_bag_0.mcap
+      starting_time:
+        nanoseconds_since_epoch: 1000000000
+      duration:
+        nanoseconds: 29900000000
+      message_count: 2362

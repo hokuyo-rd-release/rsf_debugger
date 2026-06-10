@@ -193,6 +193,7 @@ private:
     if (gnss_qual_int_ == 4) qual_color = "#00FF00";      // RTK Fix (緑)
     else if (gnss_qual_int_ == 5) qual_color = "yellow";   // RTK Float (黄)
     else if (gnss_qual_int_ == 1 || gnss_qual_int_ == 2) qual_color = "cyan"; // GPS/DGPS (水色)
+    else if (gnss_qual_int_ == 6) qual_color = "red";      // Estimated (赤)
     else if (gnss_qual_int_ != -1) qual_color = "red";     // Invalid等 (赤)
 
     // ② Odom Type (オドメトリソース)
@@ -213,10 +214,10 @@ private:
     else if (gnss_type_val_ == "N/A") gnss_type_color = "gray";
 
     // ④ LIO Rate (周波数)
-    std::string rate_color = "white";
-    if (frequency_hz >= 9.5) rate_color = "#00FF00";      // 正常 (緑)
-    else if (frequency_hz >= 5.0) rate_color = "#FFFF00"; // 警告 (黄)
-    else if (frequency_hz > 0.0) rate_color = "#FF0000";  // 異常 (赤)
+    std::string rate_color = "#00FFFF";
+    // if (frequency_hz >= 15.0) rate_color = "#00FF00";      // 正常 (緑)
+    // else if (frequency_hz >= 5.0) rate_color = "#FFFF00"; // 警告 (黄)
+    // else if (frequency_hz > 0.0) rate_color = "#FF0000";  // 異常 (赤)
 
     // ⑤ GNSS State
     std::string gnss_state_color = "white";
@@ -227,9 +228,9 @@ private:
 
     // ⑥ Odom State
     std::string odom_state_color = "white";
-    if (odom_state_val_ == "OK" || odom_state_val_ == "good" || odom_state_val_ == "normal") odom_state_color = "#00FF00";
-    else if (odom_state_val_ == "WARNING" || odom_state_val_ == "STALE" || odom_state_val_ == "be careful") odom_state_color = "#FFFF00";
-    else if (odom_state_val_ == "ERROR" || odom_state_val_ == "FAIL" || odom_state_val_ == "abnormal") odom_state_color = "#FF0000";
+    if (odom_state_val_ == "good" || odom_state_val_ == "normal") odom_state_color = "#00FF00";
+    else if (odom_state_val_ == "be careful") odom_state_color = "#FFFF00";
+    else if (odom_state_val_ == "abnormal") odom_state_color = "#FF0000";
     else if (odom_state_val_ == "N/A") odom_state_color = "gray";
 
     // ⑦ Accuracy (位置誤差)
@@ -237,7 +238,7 @@ private:
     if (gnss_acc_val_ != "N/A" && gnss_acc_val_.size() > 1) {
       try {
         double acc_val = std::stod(gnss_acc_val_.substr(0, gnss_acc_val_.size() - 1)); 
-        if (acc_val <= 0.05) acc_color = "#00FF00";      
+        if (acc_val <= 0.1) acc_color = "#00FF00";      
         else if (acc_val <= 0.5) acc_color = "#00FFFF";  
         else if (acc_val <= 1.5) acc_color = "#FFFF00";  
         else acc_color = "#FF0000";                      
